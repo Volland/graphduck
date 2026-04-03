@@ -1,0 +1,21 @@
+erDiagram
+    entities {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR type
+        JSON properties
+    }
+    hyperedges {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR type
+        JSON properties
+    }
+    participates {
+        INTEGER hyperedge_id FK
+        INTEGER entity_id FK
+        VARCHAR role
+        INTEGER position
+    }
+    entities ||--o{ participates : "entity"
+    hyperedges ||--o{ participates : "hyperedge"

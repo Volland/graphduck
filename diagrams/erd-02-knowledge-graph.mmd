@@ -1,0 +1,18 @@
+erDiagram
+    entities {
+        INTEGER id PK
+        VARCHAR entity_type
+        VARCHAR name
+        TEXT description
+        JSON properties
+    }
+    facts {
+        INTEGER id PK
+        INTEGER subject_id FK
+        VARCHAR predicate
+        INTEGER object_id FK
+        DOUBLE confidence
+        TIMESTAMP created_at
+    }
+    entities ||--o{ facts : "subject"
+    entities ||--o{ facts : "object"

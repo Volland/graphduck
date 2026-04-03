@@ -1,0 +1,16 @@
+erDiagram
+    nodes {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR type
+        JSON properties
+    }
+    edges {
+        INTEGER id PK
+        INTEGER source FK
+        INTEGER target FK
+        VARCHAR type
+        JSON properties
+    }
+    nodes ||--o{ edges : "source"
+    nodes ||--o{ edges : "target"

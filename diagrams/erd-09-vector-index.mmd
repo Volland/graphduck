@@ -1,0 +1,14 @@
+erDiagram
+    nodes {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR type
+    }
+    node_embeddings {
+        INTEGER node_id FK
+        VARCHAR label
+        FLOAT_384 embedding
+        VARCHAR embedding_model
+        TIMESTAMP learned_at
+    }
+    nodes ||--|| node_embeddings : "has_embedding"

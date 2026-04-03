@@ -1,0 +1,45 @@
+erDiagram
+    entities {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR type
+        INTEGER layer
+        JSON properties
+        TIMESTAMP learned_at
+    }
+    edge_nodes {
+        INTEGER id PK
+        VARCHAR edge_type
+        VARCHAR label
+        DOUBLE weight
+        DOUBLE confidence
+        TIMESTAMP learned_at
+    }
+    connects {
+        INTEGER entity_id FK
+        INTEGER edge_node_id FK
+        VARCHAR role
+        INTEGER position
+    }
+    binds {
+        INTEGER edge_node_id FK
+        INTEGER entity_id FK
+        VARCHAR role
+        INTEGER position
+    }
+    meta_connects {
+        INTEGER source_edge_id FK
+        INTEGER edge_node_id FK
+        VARCHAR role
+    }
+    meta_binds {
+        INTEGER edge_node_id FK
+        INTEGER target_edge_id FK
+        VARCHAR role
+    }
+    entities ||--o{ connects : "source"
+    edge_nodes ||--o{ connects : "via"
+    edge_nodes ||--o{ binds : "via"
+    entities ||--o{ binds : "target"
+    edge_nodes ||--o{ meta_connects : "meta_source"
+    edge_nodes ||--o{ meta_binds : "meta_target"

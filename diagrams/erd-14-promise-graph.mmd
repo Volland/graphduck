@@ -1,0 +1,42 @@
+erDiagram
+    agents {
+        INTEGER id PK
+        VARCHAR name
+        VARCHAR type
+        TIMESTAMP created_at
+    }
+    promises {
+        INTEGER id PK
+        INTEGER promiser_id FK
+        INTEGER promisee_id FK
+        TEXT description
+        VARCHAR status
+        TIMESTAMP offered_at
+    }
+    assessments {
+        INTEGER id PK
+        INTEGER promise_id FK
+        INTEGER assessor_id FK
+        VARCHAR outcome
+        DOUBLE score
+    }
+    actions {
+        INTEGER id PK
+        INTEGER agent_id FK
+        VARCHAR action_type
+        INTEGER promise_id FK
+        VARCHAR status
+    }
+    outcomes {
+        INTEGER id PK
+        INTEGER action_id FK
+        BOOLEAN success
+        JSON metrics
+    }
+    agents ||--o{ promises : "promiser"
+    agents ||--o{ promises : "promisee"
+    promises ||--o{ assessments : "assessed"
+    agents ||--o{ assessments : "assessor"
+    agents ||--o{ actions : "acts"
+    promises ||--o{ actions : "fulfills"
+    actions ||--o{ outcomes : "produces"

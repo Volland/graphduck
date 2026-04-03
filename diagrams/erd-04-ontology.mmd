@@ -1,0 +1,41 @@
+erDiagram
+    Person {
+        INTEGER id PK
+        VARCHAR name
+        DATE birth_date
+        VARCHAR country
+    }
+    City {
+        INTEGER id PK
+        VARCHAR name
+        INTEGER population
+    }
+    Event {
+        INTEGER id PK
+        VARCHAR name
+        TIMESTAMP start_time
+        INTEGER location_id FK
+    }
+    KNOWS {
+        INTEGER source_id FK
+        INTEGER target_id FK
+        DOUBLE strength
+        DATE since
+    }
+    LIVES_IN {
+        INTEGER person_id FK
+        INTEGER city_id FK
+        DATE from_date
+    }
+    ATTENDS {
+        INTEGER person_id FK
+        INTEGER event_id FK
+        VARCHAR role
+    }
+    Person ||--o{ KNOWS : "source"
+    Person ||--o{ KNOWS : "target"
+    Person ||--o{ LIVES_IN : "lives"
+    City ||--o{ LIVES_IN : "in"
+    Person ||--o{ ATTENDS : "attends"
+    Event ||--o{ ATTENDS : "event"
+    City ||--o{ Event : "location"

@@ -1,0 +1,49 @@
+erDiagram
+    entity {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR type
+        FLOAT_ARRAY embedding
+        TIMESTAMP learned_at
+        VARCHAR layer
+    }
+    fact {
+        INTEGER id PK
+        INTEGER entity_id FK
+        VARCHAR predicate
+        VARCHAR object
+        DOUBLE certainty
+        VARCHAR source
+    }
+    event {
+        INTEGER id PK
+        INTEGER entity_id FK
+        VARCHAR predicate
+        VARCHAR status
+        BOOLEAN is_ongoing
+    }
+    memory {
+        INTEGER id PK
+        INTEGER entity_id FK
+        INTEGER event_id FK
+        DOUBLE significance
+        VARCHAR emotions
+        TEXT reflection
+    }
+    participation {
+        INTEGER entity_id FK
+        INTEGER event_id FK
+        VARCHAR role
+    }
+    time {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR granularity
+        TIMESTAMP starts_at
+    }
+    entity ||--o{ fact : "has"
+    entity ||--o{ event : "triggers"
+    entity ||--o{ memory : "remembers"
+    event ||--o{ memory : "captured_in"
+    entity ||--o{ participation : "participates"
+    event ||--o{ participation : "involves"

@@ -1,0 +1,14 @@
+erDiagram
+    person {
+        INTEGER id PK
+        VARCHAR name
+        VARCHAR field
+    }
+    knows {
+        INTEGER src FK
+        INTEGER dst FK
+        DOUBLE weight
+        DATE since
+    }
+    person ||--o{ knows : "src"
+    person ||--o{ knows : "dst"

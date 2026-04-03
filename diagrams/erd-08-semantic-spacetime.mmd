@@ -1,0 +1,39 @@
+erDiagram
+    nodes {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR layer
+        TIMESTAMP learned_at
+        TIMESTAMP expired_at
+        VARCHAR context
+    }
+    similar_edges {
+        INTEGER id PK
+        INTEGER from_node_id FK
+        INTEGER to_node_id FK
+        DOUBLE similarity
+        VARCHAR method
+    }
+    contains_edges {
+        INTEGER id PK
+        INTEGER container_id FK
+        INTEGER contained_id FK
+        DOUBLE weight
+    }
+    leads_to_edges {
+        INTEGER id PK
+        INTEGER source_id FK
+        INTEGER target_id FK
+        DOUBLE probability
+    }
+    time_granule {
+        INTEGER id PK
+        VARCHAR label
+        VARCHAR granularity
+        TIMESTAMP starts_at
+        TIMESTAMP ends_at
+    }
+    nodes ||--o{ similar_edges : "from/to"
+    nodes ||--o{ contains_edges : "container/contained"
+    nodes ||--o{ leads_to_edges : "source/target"
+    nodes ||--o{ time_granule : "temporal"

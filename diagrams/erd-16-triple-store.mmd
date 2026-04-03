@@ -1,0 +1,20 @@
+erDiagram
+    resource {
+        INTEGER id PK
+        VARCHAR uri
+        VARCHAR type
+        VARCHAR label
+        TIMESTAMP created_at
+    }
+    triple {
+        INTEGER id PK
+        INTEGER subject_id FK
+        INTEGER predicate_id FK
+        INTEGER object_id FK
+        VARCHAR object_literal
+        VARCHAR graph_name
+        DOUBLE confidence
+    }
+    resource ||--o{ triple : "subject"
+    resource ||--o{ triple : "predicate"
+    resource ||--o{ triple : "object"
